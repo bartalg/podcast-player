@@ -1,0 +1,20 @@
+ {
+  "short_name": "Tal's Podcast Player",
+  "name": "Tal's Podcast Player",
+  "icons": [
+    {
+      "src": "/podcast-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "black",
+  "background_color": "white"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "podcast-player",
+  "version": "1.0.0",
+  "description": "Podcast Player to listen to Podcasts",
+  "type": "module",
+  "main": "script.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bartalg/podcast-player.git"
+  },
+  "author": "Talgat Baratov",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/bartalg/podcast-player/issues"
+  },
+  "homepage": "https://github.com/bartalg/podcast-player#readme",
+  "dependencies": {
+    "crypto-js": "^4.2.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "node-fetch": "^2.7.0"
+  }
+}

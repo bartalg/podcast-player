@@ -1,0 +1,612 @@
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+html {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #c9ced3;
+    font-family: 'League Spartan', sans-serif;   /* sans-serif is a fllback option, in case the Sparten does not load */
+}
+
+/* NAVIGATION --------------------------------------------------- */
+.nav-wrapper {
+    height: 50px;
+    width: 100%;
+    background: black;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    position: relative;
+    top: 15px;   
+}
+
+.nav-title {
+    font-size: 28px;
+    margin: 0;  /* Remove margins from the title */
+    margin-left: 25px;  /* Leave some space on the left */
+    color: white;
+}
+
+.nav-wrapper i {
+    color: #1DB954;
+    font-size: 25px;
+    position: relative;
+    top: -5px;   /* Move icon up a little (negative value) to align its bottom with nav-title */
+    left: 8px;
+}
+
+.nav-list {             /* nav-list (Search and Play page links for mobile view) will only be enabled in mobile view, so we have to disable it here for the normal desktop view */
+    display: none;
+}
+
+/* SEARCH CONTAINER --------------------------------------------- */
+.search-container {
+    position: absolute;
+    top: 60px;   /* 10 px lower than the navigation area */
+    left: 20px;
+    display: flex;
+}
+
+select, input, button {
+    margin: 5px;    /* 5px all the way around (outside) */
+    padding: 10px;  /* 10px padding on the inside of each */
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+input {
+    width: 300px;
+}
+
+.custom-select {
+    width: 300px;
+    height: 40px;
+    position: relative;
+    margin-right: 10px;
+}
+
+.custom-select select {
+    appearance: none;
+    width: 100%;
+    background: white;
+    cursor: pointer;
+    height: 40px;
+}
+
+/* FRAGMENT START for ARROWS ------------------------------------ */
+.custom-select::before,
+.custom-select::after {     /* This fragment was taken from https://blog.logrocket.com/creating-custom-select-dropdown-css/ */
+  position: absolute;       /* and it was also slightly modified */
+  content: "";              /* this utilizes the illusion trick to create UP and DOWN ARROWS */
+  right: 10px;
+  pointer-events: none;
+}
+
+.custom-select::before {
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 5px solid black;
+  top: 40%;
+}
+
+.custom-select::after {
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid black;
+  top: 65%;
+}
+/* FRAGMENT END for ARROWS -------------------------------------- */
+
+.search-buttons {
+    display: flex;
+}
+
+button {
+    cursor: pointer;
+    background: black;
+    color: rgb(220, 220, 220);
+    border: none;
+    min-width: 100px;
+}
+
+#resetButton {
+    background: rgb(190, 14, 14);
+    color: white;
+}
+
+button:hover {
+    filter: brightness(1.2);
+}
+
+/* PAGE-CONTAINER ----------------------------------------------- */
+.page-wrapper {
+    display: flex;   /* Responsive to mobile devices */
+    flex-direction: row;   /* page-wrapper includes main-container and player-container (player & queueu) and they go left-to-right (row) */
+    width: 100%;
+    height: calc(100vh - 50px);  /* page-wrappper height is Entire ViewPort heigh (100vh) MINUS 50px (reserved for navigation by nav-wrapper) */
+}
+
+/* SEARCH CONTAINER --------------------------------------------- */
+
+/* MAIN CONTAINER ----------------------------------------------- */
+.main-container {
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 500px);   /* width is the total width MINUS 500px (which is reserved for the player-container) */
+    height: calc(100% - 100px);  /* 100% OF THE page-wrapper HEIGHT, because it's within it. 100px is for the SEARCH CONTAINER and some SPACE */
+    margin: 0 auto;
+    margin-top: 75px;   /* This is a more explicit way */
+    padding: 20px;
+    box-sizing: border-box; /* PADDING will go inside of whatever the HEIGHT+WIDTH is, e.g. width will be the same regardless of the padding */
+    background: #e7e7e7;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px 5px rgba(0, 0, 0, 0.3); 
+}
+
+/* PLAYER CONTAINER --------------------------------------------- */
+.player-container {
+    display: flex;
+    flex-direction: column;  /* player + queue are lined up top to bottom */
+    align-items: center;
+    width: 450px;
+    margin-top: 75px;
+}
+
+/* LOADER-CONTAINER ----------------------------------------------*/
+.loader-container {
+    width: 100%;
+    height: 100%;
+    display: none;    /* display: none - hide it. Normal state is display: flex */
+    justify-content: center;
+    align-items: center;
+    font-size: 50px;
+}
+
+.loader-container i {
+    animation: pulse 1.2s infinite ease-in-out;   /* We use the 'pulse' animation, delay in seconds, inifinite - loop */
+}
+
+@keyframes pulse {    /* Provides animation for the icon */
+    0%, 100% {           /* We want it to start (0%) and end (100%) as BLACK */
+        color: black;
+    }
+    50% {                    /* And at 50% we want it to be green */
+        color: #1DB954;
+    }
+}
+
+/* Cards */
+.cards-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;   /* We ensure it always wraps to the next line */
+    gap: 20px;    /* a gap between them */
+    margin-top: 20px;
+    overflow-y: auto;   /* Make sure this is on an UP-DOWN axis */
+}
+
+.card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: calc(100% - 40px);   /* Ensure the width is dynamic. 40px means 20px on either side */
+    height: 250px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+}
+
+.pointer {    /* Pointer when we point to the podcast to let know a user that a podcast is clickable */
+    cursor: pointer;
+}
+
+.card img {
+    width: 250px;
+    min-width: 250px;
+    height: auto;
+}
+
+.card-content {
+    padding: 15px 15px; /* 1st - top/bottom     2nd - left/right */
+    width: 100%;
+    overflow-y: auto;
+}
+
+.card h3 {
+    font-size: 1.2em;   /* We use relative size because different devices will adjust better based on their em-value */
+    margin: 0 0 10px;   /* 0-top/bottom.    0-right.   10px-left */
+    text-align: left;
+}
+
+.card p {
+    font-size: 0.9em;
+    color: #555;
+}
+
+.card .episode-count {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.card .pub-date {
+    font-size: 0.8em;
+    color: #777;
+    margin-top: 5px;
+}
+
+.card .pub-date-alt {
+    font-size: 0.8em;
+    color: #777;
+    margin: 10px 0 7px 15px;
+}
+
+/* Icons */
+.icon-container {
+    display: flex;
+}
+
+.icon-container i {
+    font-size: 30px;
+    color: rgb(95, 95, 95);
+    cursor: pointer;
+}
+
+.icon-container i:hover {
+    filter: brightness(60%);   /* We can use % instead of a value 0.6 */
+}
+
+.mr-10 {
+    margin-right: 10px;
+}
+
+/* PLAYER --------------------------------------------------------*/
+.player {
+    height: 400px;   /* Fixed height for the player */
+    width: 400px;       /* Fixed width for the player */
+    background: #e7e7e7;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px 5px rgba(0, 0, 0, 0.3);
+    position: relative;  /* In case we need to move it around. ABSOLUTE will stick it to one place */
+}
+
+.img-container {
+    width: 200px;
+    height: 200px;
+    position: relative;
+    top: -50px;
+    margin: 0 auto;
+}
+
+.img-container img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 5px 30px 5px rgba(0, 0, 0, 0.5);
+}
+
+.title-container {
+    box-sizing: border-box;
+    padding: 10px;
+    position: relative;
+    top: -20px;
+}
+
+.title-container h2 {
+    font-size: 18px;
+    text-align: center;
+    margin: 0;
+}
+
+.title-container h3 {
+    font-size: 16px;
+    text-align: center;
+    font-weight: 400;
+    margin: 5px 0 0;
+}
+
+/* Controls Container ------------------------------------------- */
+.controls-container {
+    position: absolute;
+    width: 100%;
+    bottom: 10px;
+}
+
+/* Progress */
+.progress-container {
+    background: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 40px 20px;
+    height: 4px;
+    width: 90%;
+}
+
+.progress {
+    background: #242323;
+    border-radius: 5px;
+    height: 100%;
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+/* Loading animation for the episode (right-top part of screen) */
+@keyframes loadingAnimation {
+    0%, 100% {
+        width: 0%;
+    }
+    50% {
+        width: 100%;
+    }
+}
+
+.loading {
+    animation: loadingAnimation 2s infinite ease-in-out;
+}
+
+.duration-wrapper {
+    position: relative;
+    top: -25px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Controls */
+.player-controls {
+    position: relative;
+    top: -15px;
+    left: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.player-controls .fas {
+    font-size: 30px;
+    color: rgb(129, 129, 129);
+    margin-right: 30px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.player-controls .fas:hover {
+    filter: brightness(80%);
+}
+
+.main-button {
+    position: relative;
+    left: 3px;
+}
+
+/* QUEUEU --------------------------------------------------------*/
+.queue {
+    background: #e7e7e7;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px 5px rgba(0, 0, 0, 0.3);
+    height: calc(100% - 450px);    /* The height of the player-container MINUS 400 for the PLAYER and some space */
+    width: 400px;
+    margin-top: 25px;
+    padding: 10px;
+    box-sizing: border-box;  /*  Width/Heigh will be the same regardless of the padding */
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;   /* It will fit into the container and won't go out of its boundaries */
+}
+
+.queue-item {
+    background: white;
+    display: flex;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.queue-item:last-child {    /* After the last episode in the queue (right-bottom) there is a little space at the end, we want to remove it */
+    margin-bottom: 0;
+}
+
+.queue-item img {
+    height: 100px;
+    width: 100px;
+    object-fit: cover;    /* Most of the images are square, but we want to make sure they are centered if not square images */
+    border-top-left-radius: 12px;   /* Upper-left edge of a picture is rounded */
+    border-bottom-left-radius: 12px;    /* Lower-left edge of a picture is rounded */
+    background: grey;
+}
+
+.queue-content {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.queue-content h3 {
+    font-size: 14px;
+    margin: 0;
+}
+
+.mb-10 {    /* mb=margin bottom. This class is to add space at the bottom of the Play Podcast icon */
+    margin-bottom: 10px;
+}
+
+.queue-content .icon-container {
+    flex-direction: column; /* "main" .icon-container exists above - this is fine-tuning */
+    justify-content: space-around;
+}
+
+.queue-content .icon-container i {
+    font-size: 25px; /* "main" .icon-container exists above  - this is fine-tuning */
+}
+
+/* Smartphone / Tablet Media Queries -  good for TABLET view as well */
+@media (max-width: 1025px) {      /* Any media less than 1025px will 'trigger' these media queries */
+    html, body {
+        overflow-x: hidden;    /* In mobile vew the page glitchily 'scrolls' left-right - we disabled this here (x-axis scrolling) */
+    }
+
+    /* Navigation */
+    .nav-wrapper {
+        position: fixed;
+        z-index: 10;    /* Higher index elements will be placed on top of lower index ones */
+    }
+
+    .nav {
+        top: 14px;
+    }
+
+    .nav-title {
+        font-size: 20px;
+    }
+
+    .nav-list {
+        position: relative;
+        display: flex;
+        top: 3px;
+        left: 10px;
+    }
+
+    .nav-list span {
+        font-size: 18px;
+        color: white;
+        position: relative;
+        left: 25px;
+        padding-bottom: 3px;
+    }
+
+    .nav-list span:first-child { /* First element in a tandem (searchLink and listenLink), i.e. the 'searchLink' element */
+        margin-right: 12px;
+    }
+
+    .nav-list .selected {  /* We will make the selected link look like it's actually selected */
+        border-bottom: 2px solid #1DB954;
+    }
+
+    /* Containers */
+    .page-wrapper {
+        flex-direction: column;
+    }
+
+    /* Search */
+    .search-container {
+        position: relative;
+        flex-direction: column;
+        left: 5px;
+    }
+
+    .custom-select {               /* custom-select includes the searchHistory element */
+        width: calc(100% - 20px);
+        margin-right: unset;
+        margin-bottom: 10px;
+    }
+
+    input {                        /* This is the searchImput field */
+        width: calc(100% - 40px);
+    }
+
+    .search-buttons {
+        width: calc(100% - 10px);
+    }
+
+    button {
+        width: 50%;
+    }
+
+    .main-container {
+        width: calc(100% - 20px);
+        height: calc(100% - 180px);
+        margin-top: 65px;
+        padding: 5px 10px;
+    }
+
+    /* Cards Container */
+    .cards-container {
+        gap: 10px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+    /* Player */
+    .player-container {
+        position: relative;
+        margin-top: unset;   /* Cancel the 75px margin-top of the Desktop View */
+        width: 100%;    /* Width is not 450px (Desktop view) but 100% in Mobile view */
+        height: 100%;
+        display: none;   /* When first shows up on mobile device, the Player page is hidden - but the Search page shows up */
+        justify-content: center;
+    }
+
+    .player {
+        height: 380px;    /* Desktop is 400px */
+        width: calc(100% - 20px);   /* 10px on both sides */
+        top: 73px; 
+    }
+
+    .title-container {
+        top: -30px;
+    }
+
+    .queue {
+        margin-top: unset;
+        position: relative;
+        top: 80px;
+        width: calc(100% - 20px);   /* 10px on both sides */
+        height: calc(100% - 480);   /* 480px above is taken by the player container */
+    }
+}
+
+/* Smartphone Vertical: Media Queries - The cards are too imbalanced in the phone view, so we make a separate media querie just for how the cards will look on the smartphone */
+@media (max-width: 500px) {
+    .card {
+        height: auto;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .card img {
+        width: 100%;
+    }
+
+    .card-content {
+        width: auto;
+        padding: 10px;
+        font-size: 80%;
+        overflow-y: unset;    /* In the mobile view, any separate card needs to show up full length, and not to have a scroll bar if it exceeds a certain size */
+    }
+}
+
+/* Smartphone Vertical: (With Browser UI) */
+@media (max-width: 500px) and (max-height: 675px) {
+    .player {
+        height: 300px;
+    }
+
+    .img-container {
+        height: 100px;
+        width: 100px;
+        top: -25px;
+    }
+
+    .title-container {
+        top: -20px;
+    }
+
+    .controls-container {
+        bottom: 5px;
+    }
+
+    .queue {
+        height: calc(100% - 360px);
+        top: 70px;
+    }
+}
